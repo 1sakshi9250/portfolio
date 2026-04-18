@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sakshi Portfolio</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* NAVBAR */
+.menu{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:15px;
+  background:#111827;
+  position:sticky;
+  top: 100px;
+  z-index:100;
+  
+}
+
+.menu button{
+  background:#1e293b;
+  border:1px solid #334155;
+  color:white;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.menu button:hover{
+  background:#38bdf8;
+  color:black;
+}
+
+/* MAIN WRAPPER CENTER */
+.wrapper{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  padding:20px;
+}
+
+/* CONTENT BOX */
+.content{
+  width:100%;
+  max-width:750px;
+  background:#111827;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+  text-align:center;
+}
+
+/* PROFILE */
+.profile img{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  border:3px solid #38bdf8;
+  object-fit:cover;
+}
+
+.profile h1{
+  margin-top:10px;
+  font-size:28px;
+}
+
+.profile p{
+  color:#94a3b8;
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+}
+
+.active{
+  display:block;
+  animation:fade 0.4s ease-in;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* SKILLS */
+.skills span{
+  display:inline-block;
+  background:#38bdf8;
+  color:black;
+  padding:5px 10px;
+  margin:5px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+/* BUTTON */
+.resume-btn{
+  background:#38bdf8;
+  color:black;
+  border:none;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:15px;
+  transition:0.3s;
+}
+
+.resume-btn:hover{
+  background:white;
+}
+
+.center{
+  margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="menu">
+  <button onclick="show('about')">About</button>
+  <button onclick="show('skills')">Skills</button>
+  <button onclick="show('projects')">Projects</button>
+  <button onclick="show('resume')">Resume</button>
+  <button onclick="show('contact')">Contact</button>
+</div>
+
+<!-- CENTER WRAPPER -->
+<div class="wrapper">
+
+  <div class="content">
+
+    <!-- ABOUT -->
+    <div id="about" class="section active">
+      <div class="profile">
+        <img src="./image.png" /><br>
+        <h1>Hi, I'm Sakshi</h1><br>
+        <p>Computer Engineering Graduate (2025) | Java Full Stack Developer</p>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div id="skills" class="section">
+      <h2>Skills</h2><br>
+      <div class="skills">
+        <span>Java</span>
+        <span>Spring Boot</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>MySQL</span>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div id="projects" class="section">
+      <h2>Projects</h2><br>
+      <ul style="list-style:none; margin-top:10px;">
+        <li>✔ Restaurant Management System</li><br>
+        <li>✔ Speech Emotion Recognition</li><br>
+        <li>✔ Parking Management System</li><br>
+      </ul>
+    </div>
+
+    <!-- RESUME -->
+    <div id="resume" class="section">
+      <h2>Resume</h2><br>
+      <p>Download your resume below:</p>
+
+      <div class="center">
+        <a href="./sakshi Resume.pdf" download>
+          <button class="resume-btn">Download Resume</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="section">
+      <h2>Contact</h2><br>
+      <p>Email: sakshibhor1214@gmail.com</p><br>
+      <p>Mobile: 8421536645</p><br>
+      <p>GitHub: github.com/1sakshi9250</p><br>
+      <p>LinkedIn: linkedin.com/in/sakshi-bhor-336159253</p><br>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function show(id){
+  let sections = document.querySelectorAll('.section');
+  sections.forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
